@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANTERN GP: DRIFT-FORGED — 6 Tracks, 12 Racers, 9 Power-Ups</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #12081f radial-gradient(1100px 620px at 50% 38%, #33194f 0%, #160d24 62%, #0a0516 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: Georgia, "Times New Roman", serif; color: #fff3d6;
+    overflow: hidden;
+  }
+  #wrap { position: relative; box-shadow: 0 24px 80px rgba(0,0,0,.65), 0 0 0 3px #f6c453, 0 0 44px rgba(255,150,50,.28); border-radius: 10px; }
+  canvas { display: block; width: min(1280px, 98vw); height: auto; border-radius: 10px; background: #241239; }
+  #bar {
+    width: min(1280px, 98vw); display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 4px 0; font-size: 15px; letter-spacing: .02em;
+  }
+  #bar b { color: #ffd97a; }
+  #bar .keys span {
+    display: inline-block; border: 1px solid rgba(246,196,83,.65); border-bottom-width: 3px;
+    border-radius: 6px; padding: 1px 8px; margin: 0 2px; background: rgba(22,13,36,.8); font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<div id="bar">
+  <div>✦ <b>LANTERN GP: DRIFT-FORGED</b> — drift fills the forge-meter, a full meter forges your item</div>
+  <div class="keys">
+    <span>W A S D</span> drive <span>SHIFT</span> drift <span>SPACE</span> item <span>1–6</span> track <span>M</span> mute
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
