@@ -211,14 +211,43 @@ function stepRace(dt) {
         log(`Forge-meter full — ${kart.item.forged} ready!`, '#ffd97a');
       }
     }
-    if (kart.drifting && Math.random() < 0.75) {
+    if (kart.drifting) {
+      // Two-layer drift FX: tyre smoke rolling off the rear wheels plus
+      // lantern-fire sparks that heat up with the forge-meter.
+      const bx = kart.x - Math.cos(kart.heading) * 24;
+      const by = kart.y - Math.sin(kart.heading) * 24;
+      if (Math.random() < 0.85) {
+        state.world.particles.push({
+          x: bx + (Math.random() - 0.5) * 22, y: by + (Math.random() - 0.5) * 22,
+          vx: -kart.vx * 0.12 + (Math.random() - 0.5) * 70,
+          vy: -kart.vy * 0.12 + (Math.random() - 0.5) * 70,
+          life: 0.65, maxLife: 0.65,
+          color: kart.forge > 0.8 ? '#ffe9b0' : '#cfd8dc',
+          r: 5 + kart.forge * 5,
+        });
+      }
+      for (let s = 0; s < 2; s++) {
+        if (Math.random() < 0.35 + kart.forge * 0.6) {
+          state.world.particles.push({
+            x: bx, y: by,
+            vx: -kart.vx * 0.3 + (Math.random() - 0.5) * 190,
+            vy: -kart.vy * 0.3 + (Math.random() - 0.5) * 190,
+            life: 0.42, maxLife: 0.42, glow: true,
+            color: kart.forge > 0.8 ? '#ffd97a' : kart.forge > 0.45 ? '#ffb347' : '#ff7a3c',
+            r: 2.6 + kart.forge * 3.4,
+          });
+        }
+      }
+    }
+    if (kart.boost > 0 && Math.random() < 0.9) {
+      // Boost trail: ember streamers off the exhausts.
       state.world.particles.push({
-        x: kart.x - Math.cos(kart.heading) * 24, y: kart.y - Math.sin(kart.heading) * 24,
-        vx: -kart.vx * 0.14 + (Math.random() - 0.5) * 60,
-        vy: -kart.vy * 0.14 + (Math.random() - 0.5) * 60,
-        life: 0.5, maxLife: 0.5,
-        color: kart.forge > 0.8 ? '#ffd97a' : kart.forge > 0.45 ? '#ffb347' : '#cfd8dc',
-        r: 4 + kart.forge * 6,
+        x: kart.x - Math.cos(kart.heading) * 36, y: kart.y - Math.sin(kart.heading) * 36,
+        vx: -kart.vx * 0.42 + (Math.random() - 0.5) * 80,
+        vy: -kart.vy * 0.42 + (Math.random() - 0.5) * 80,
+        life: 0.4, maxLife: 0.4, glow: true,
+        color: Math.random() < 0.5 ? '#ffb347' : '#ffd97a',
+        r: 3.6,
       });
     }
     checkPickups(kart);
@@ -241,14 +270,14 @@ function draw() {
   if (state.phase === 'title') {
     drawTopBarOnly(ctx, state);
     drawTitle(ctx, state, state.time);
-    ornateFrame(ctx);
+    ornateFrame(ctx, state.time);
   } else if (state.phase === 'countdown') {
     drawHud(ctx, state, state.time);
     drawCountdown(ctx, state);
   } else if (state.phase === 'results') {
     drawTopBarOnly(ctx, state);
-    drawResults(ctx, state);
-    ornateFrame(ctx);
+    drawResults(ctx, state, state.time);
+    ornateFrame(ctx, state.time);
   } else {
     drawHud(ctx, state, state.time);
   }

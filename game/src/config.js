@@ -13,20 +13,21 @@ export const PALETTE = {
   teal: '#2ec4b6', rose: '#ef476f', sky: '#7bd3f7',
 };
 
-// 12 racers: name, kart paint, driver suit, home lantern colour, AI skill 0..1.
+// 12 racers: name, kart paint, driver suit, scarf, home lantern colour,
+// AI skill 0..1. Scarves stream in the slipstream (V2 visual pass).
 export const RACERS = [
-  { name: 'YOU · Sora',  paint: '#ef476f', suit: '#ffd166', glow: '#ffb347', skill: 1.00, player: true },
-  { name: 'Mika',        paint: '#2ec4b6', suit: '#073b4c', glow: '#7bd3f7', skill: 0.96 },
-  { name: 'Rin',         paint: '#f6c453', suit: '#7f1d1d', glow: '#ffd97a', skill: 0.94 },
-  { name: 'Bimo',        paint: '#7c5cff', suit: '#e0e7ff', glow: '#b8a7ff', skill: 0.93 },
-  { name: 'Ayu',         paint: '#ff7a3c', suit: '#431407', glow: '#ffb347', skill: 0.92 },
-  { name: 'Kenji',       paint: '#38b000', suit: '#fefae0', glow: '#b7e4a8', skill: 0.91 },
-  { name: 'Lala',        paint: '#ff5d8f', suit: '#590d22', glow: '#ffc2d4', skill: 0.90 },
-  { name: 'Damar',       paint: '#118ab2', suit: '#caf0f8', glow: '#7bd3f7', skill: 0.89 },
-  { name: 'Nia',         paint: '#e0aaff', suit: '#3c096c', glow: '#e0aaff', skill: 0.88 },
-  { name: 'Raka',        paint: '#fb8500', suit: '#023047', glow: '#ffb703', skill: 0.87 },
-  { name: 'Sinta',       paint: '#06d6a0', suit: '#073b4c', glow: '#a7f3d0', skill: 0.86 },
-  { name: 'Galih',       paint: '#e63946', suit: '#f1faee', glow: '#ffb3ab', skill: 0.85 },
+  { name: 'YOU · Sora',  paint: '#ef476f', suit: '#ffd166', scarf: '#ffd97a', glow: '#ffb347', skill: 1.00, player: true },
+  { name: 'Mika',        paint: '#2ec4b6', suit: '#073b4c', scarf: '#ef476f', glow: '#7bd3f7', skill: 0.96 },
+  { name: 'Rin',         paint: '#f6c453', suit: '#7f1d1d', scarf: '#2ec4b6', glow: '#ffd97a', skill: 0.94 },
+  { name: 'Bimo',        paint: '#7c5cff', suit: '#e0e7ff', scarf: '#ffd97a', glow: '#b8a7ff', skill: 0.93 },
+  { name: 'Ayu',         paint: '#ff7a3c', suit: '#431407', scarf: '#7bd3f7', glow: '#ffb347', skill: 0.92 },
+  { name: 'Kenji',       paint: '#38b000', suit: '#fefae0', scarf: '#ef476f', glow: '#b7e4a8', skill: 0.91 },
+  { name: 'Lala',        paint: '#ff5d8f', suit: '#590d22', scarf: '#2ec4b6', glow: '#ffc2d4', skill: 0.90 },
+  { name: 'Damar',       paint: '#118ab2', suit: '#caf0f8', scarf: '#ffd97a', glow: '#7bd3f7', skill: 0.89 },
+  { name: 'Nia',         paint: '#e0aaff', suit: '#3c096c', scarf: '#ff7a3c', glow: '#e0aaff', skill: 0.88 },
+  { name: 'Raka',        paint: '#fb8500', suit: '#023047', scarf: '#2ec4b6', glow: '#ffb703', skill: 0.87 },
+  { name: 'Sinta',       paint: '#06d6a0', suit: '#073b4c', scarf: '#ef476f', glow: '#a7f3d0', skill: 0.86 },
+  { name: 'Galih',       paint: '#e63946', suit: '#f1faee', scarf: '#ffd97a', glow: '#ffb3ab', skill: 0.85 },
 ];
 
 // The 9 forgeable power-ups. `forged` is the stronger form a full drift-meter

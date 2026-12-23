@@ -34,8 +34,14 @@ export function burst(world, x, y, color, n = 14, speed = 190) {
       x, y, vx: Math.cos(a) * speed * (0.4 + Math.random() * 0.8),
       vy: Math.sin(a) * speed * (0.4 + Math.random() * 0.8),
       life: 0.55 + Math.random() * 0.4, maxLife: 0.95, color, r: 3 + Math.random() * 4,
+      glow: true,
     });
   }
+  // White-hot core flash at the centre of every burst.
+  world.particles.push({
+    x, y, vx: 0, vy: 0, life: 0.3, maxLife: 0.3,
+    color: '#fff8e1', r: 13, glow: true,
+  });
 }
 
 export function floater(world, x, y, text, color = '#ffd97a') {
@@ -147,8 +153,14 @@ export function stepWorld(world, karts, dt, log) {
     }
     p.x += p.vx * dt;
     p.y += p.vy * dt;
-    if (Math.random() < 0.85) {
-      world.particles.push({ x: p.x, y: p.y, vx: -p.vx * 0.08, vy: -p.vy * 0.08, life: 0.4, maxLife: 0.4, color: '#ffb347', r: 5 });
+    if (Math.random() < 0.9) {
+      world.particles.push({
+        x: p.x - Math.cos(p.heading) * 18, y: p.y - Math.sin(p.heading) * 18,
+        vx: -p.vx * 0.1 + (Math.random() - 0.5) * 60,
+        vy: -p.vy * 0.1 + (Math.random() - 0.5) * 60,
+        life: 0.45, maxLife: 0.45, glow: true,
+        color: Math.random() < 0.5 ? '#ffb347' : '#ffd97a', r: 4.6,
+      });
     }
     for (const k of karts) {
       if (k === p.owner || k.finished || p.life <= 0) continue;
