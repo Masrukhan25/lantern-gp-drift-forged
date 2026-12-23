@@ -1,7 +1,9 @@
 // LANTERN GP: DRIFT-FORGED — hand-in program (Node 22, standard library).
-// Copies the static game/ and the maker's screenshots/ beside this file into
-// the output directory (MAKEFUN_OUTPUT_DIR, else /output) and writes the
-// dossier the judge reads, built with the kit's vendored library.
+// V2 visual pass: themed circuit decoration, scarf drivers, clock-detailed
+// HUD, trophy podium. Copies the static game/ and the maker's screenshots/
+// beside this file into the output directory (MAKEFUN_OUTPUT_DIR, else
+// /output) and writes the dossier the judge reads, built with the kit's
+// vendored library.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,4 +31,4 @@ const dossier = buildDossier(out, {
 });
 writeFileSync(join(out, 'dossier.json'), dossier);
 const dossierBytes = Buffer.byteLength(dossier, 'utf8');
-console.log(`LANTERN GP handed in: game + screenshots + dossier (${dossierBytes} bytes) written to`, out);
+console.log(`LANTERN GP V2 handed in: game + screenshots + dossier (${dossierBytes} bytes) written to`, out);
